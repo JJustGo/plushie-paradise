@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Dependencies and build output (if added later)
+node_modules/
+dist/
+build/

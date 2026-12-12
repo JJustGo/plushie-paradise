@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan's Plushie Paradise</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <img src="images/logo.png" alt="Jan's Plushie Paradise" class="login-logo">
+            <p class="subtitle">୨୧ WELCOME TO OUR LITTLE WORLD ୨୧</p>
+            <h1 id="loginTitle">Welcome back!</h1>
+            <p id="loginDescription">Log in to continue to Jan's Plushie Paradise.</p>
+            <form id="loginForm">
+                <label for="loginUsername">Username</label>
+                <input id="loginUsername" type="text" minlength="3" maxlength="24" autocomplete="username" required placeholder="At least 3 characters">
+                <label for="loginPassword">Password</label>
+                <div class="password-wrap"><input id="loginPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"><button type="button" id="togglePassword" aria-label="Show password">◉</button></div>
+                <p class="login-hint" id="loginHint">Password must contain at least 8 characters, including uppercase, lowercase, and a number.</p>
+                <p class="login-error" id="loginError" role="alert"></p>
+                <button class="checkout-button" id="loginSubmit" type="submit">Log In ♡</button>
+            </form>
+            <p class="login-switch" id="loginSwitch">First time here? <button type="button" id="switchLoginMode">Create an account</button></p>
+            <p class="login-security">Demo account stored in this browser only. Do not use a real password.</p>
+        </div>
+    </section>
+
+
+    <div class="petals" aria-hidden="true">
+        <span>🌸</span>
+        <span>🌸</span>
+        <span>✿</span>
+        <span>🌸</span>
+        <span>✿</span>
+        <span>🌸</span>
+        <span>✿</span>
+        <span>🌸</span>
+        <span>✿</span>
+        <span>🌸</span>
+        <span>✿</span>
+        <span>🌸</span>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">🌸</span>
+                <span>Jan's Plushie Paradise</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#featured">Featured</a>
+                <a href="#shop">Catalogue</a>
+                <button class="cart-nav-button" id="openCart" type="button" aria-label="Open shopping cart">🛒 Cart <span id="cartCount">0</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">୨୧ A LITTLE WORLD OF SOFTNESS ୨୧</p>
+                <h1>Welcome to <span>Jan's Plushie Paradise!</span></h1>
+                <p>
+                    Find your next cuddly companion in our little sakura-inspired
+                    shop. From anime favorites to beloved fandom characters,
+                    there's a plushie waiting for you!
+                </p>
+                <a href="#shop" class="hero-button">Explore Plushies ♡</a>
+            </div>
+
+            <div class="hero-logo">
+                <img src="images/logo.png" alt="Plushie Paradise Logo">
+            </div>
+        </section>
+
+        <section class="featured-section" id="featured">
+            <div class="section-heading"><p class="subtitle">୨୧ HANDPICKED WITH LOVE ୨୧</p><h2>Featured Plushies</h2><p>A few lovely friends we'd like you to meet!</p></div>
+            <div class="product-grid featured-grid" id="featuredGrid"></div>
+        </section>
+        <section class="shop-section" id="shop">
+            <div class="section-heading"><p class="subtitle">♡ FIND YOUR NEW BEST FRIEND ♡</p><h2>Full Plushie Catalogue</h2><p>Browse the collection and find your next cuddle buddy!</p></div>
+            <div class="shop-controls">
+                <input type="search" id="searchInput" placeholder="Search for a plushie...">
+                <div class="category-buttons">
+                    <button class="category-btn active" data-category="All">All</button>
+                    <button class="category-btn" data-category="Anime">Anime</button>
+                    <button class="category-btn" data-category="Fandom">Fandom</button>
+                    <button class="category-btn" data-category="YouTuber">YouTuber</button>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+        <div class="cart-overlay" id="cartOverlay"></div>
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+            <div class="drawer-header"><div><p class="subtitle">♡ YOUR LITTLE COLLECTION ♡</p><h2>Shopping Cart</h2></div><button class="drawer-close" id="closeCart" aria-label="Close cart">×</button></div>
+            <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is currently empty. ♡</p></div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Total Items:</span><span id="totalItems">0</span></div>
+                <div class="summary-row total"><span>Total Price:</span><span id="totalPrice">₱0.00</span></div>
+                <button id="checkoutBtn" class="checkout-button" disabled>Proceed to Checkout ♡</button>
+                <p class="cart-note">Thank you for supporting our little shop! 🌸</p>
+            </div>
+        </aside>
+        <div class="product-modal" id="productModal" aria-hidden="true">
+            <div class="product-modal-box"><button class="close-modal" id="closeProduct" type="button" aria-label="Close product details">×</button><div id="productModalContent"></div></div>
+        </div>
+
+        <div class="custom-modal" id="confirmModal" aria-hidden="true">
+            <div class="custom-modal-card"><span class="modal-flower">🌸</span><h2>Ready to place your order?</h2><p id="confirmSummary"></p><div class="modal-actions"><button type="button" class="category-btn" id="cancelConfirm">Not yet</button><button type="button" class="checkout-button" id="acceptConfirm">Yes, place my order ♡</button></div></div>
+        </div>
+        <div class="custom-modal" id="noticeModal" aria-hidden="true">
+            <div class="custom-modal-card"><span class="modal-flower">💗</span><h2 id="noticeTitle">A little note</h2><p id="noticeMessage"></p><button type="button" class="checkout-button" id="closeNotice">Okay ♡</button></div>
+        </div>
+
+        <div class="checkout-modal" id="checkoutModal">
+            <div class="checkout-box">
+                <button class="close-modal" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+
+                <div class="section-heading">
+                    <p class="subtitle">♡ ALMOST YOURS ♡</p>
+                    <h2>Checkout Form</h2>
+                    <p>Please provide your delivery details.</p>
+                </div>
+
+                <form id="checkoutForm">
+                    <label for="customerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea
+                        id="customerAddress"
+                        placeholder="House number, street, barangay, city, province"
+                        rows="3"
+                        autocomplete="street-address"
+                        required></textarea>
+
+                    <label for="customerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        placeholder="example@email.com"
+                        autocomplete="email"
+                        required>
+
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="GCash">GCash</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <div class="checkout-total">
+                        <span>Order Total:</span>
+                        <strong id="checkoutTotal">₱0.00</strong>
+                    </div>
+
+                    <p class="form-note">
+                        This is a demonstration checkout. No actual payment will be collected.
+                    </p>
+
+                    <button type="submit" class="checkout-button" id="confirmOrderBtn">
+                        Confirm Order ♡
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <aside class="receipt-drawer" id="receiptSection" aria-hidden="true">
+            <button class="drawer-close receipt-close" id="closeReceipt" type="button" aria-label="Close receipt">×</button>
+            <div class="receipt" id="receipt">
+                <div class="receipt-header">
+                    <img src="images/logo.png" alt="Plushie Paradise Logo" class="receipt-logo">
+                    <h1>Jan's Plushie Paradise</h1>
+                    <p>A Little Sakura Dream ♡</p>
+                    <p>Thank you for shopping with us!</p>
+                </div>
+
+                <div class="receipt-divider"></div>
+
+                <h2>ORDER RECEIPT</h2>
+
+                <div id="receiptDetails"></div>
+
+                <div class="receipt-divider"></div>
+
+                <div id="receiptProducts"></div>
+
+                <div class="receipt-divider"></div>
+
+                <div id="receiptTotal"></div>
+
+                <div class="receipt-footer">
+                    <p>Thank you for choosing Jan's Plushie Paradise!</p>
+                    <p>We hope your new plushies bring you happiness. ♡</p>
+                    <p>୨୧ Made with love and sakura magic ୨୧</p>
+                </div>
+            </div>
+
+            <div class="receipt-buttons">
+                <button type="button" id="printReceiptBtn" class="checkout-button">
+                    Print / Save as PDF ♡
+                </button>
+                <button type="button" id="backToShopBtn" class="category-btn">
+                    Back to Shop
+                </button>
+            </div>
+        </aside>
+        <div class="edge-access-tabs" aria-label="Quick access tabs">
+            <button class="edge-tab cart-edge-tab" id="cartBubble" type="button" aria-label="Open shopping cart">🛒 Cart <span id="edgeCartCount">0</span></button>
+            <button class="edge-tab receipt-edge-tab hidden" id="receiptBubble" type="button" aria-label="Open latest receipt">♡ Receipt</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>🌸 Jan's Plushie Paradise © 2026</p>
+        <p>Made with love, sweetness, and a little bit of sakura magic. ♡</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
