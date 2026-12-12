@@ -405,7 +405,27 @@ function displayProducts() {
 
 function displayFeatured() {
     featuredGrid.innerHTML = "";
-    products.slice(0, 4).forEach(product => featuredGrid.appendChild(createProductCard(product)));
+
+    const featuredProducts = products.slice(0, 5);
+
+    for (let set = 0; set < 2; set++) {
+        const group = document.createElement("div");
+        group.className = "featured-set";
+
+        featuredProducts.forEach(product => {
+            const card = createProductCard(product);
+
+            if (set === 1) {
+                card.setAttribute("aria-hidden", "true");
+                card.inert = true;
+                card.classList.add("featured-duplicate");
+            }
+
+            group.appendChild(card);
+        });
+
+        featuredGrid.appendChild(group);
+    }
 }
 
 function openProductDetails(id) {
